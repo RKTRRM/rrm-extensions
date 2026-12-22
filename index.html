@@ -1,213 +1,31 @@
-<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>RRM Chrome Extensions</title>
-<meta name="claude:search" content="A download page for in-house Chrome extensions, with one card per extension showing its icon, version, description and a download button. Below the cards are numbered steps for installing an unpacked extension and updating it. Clean card grid with light and dark themes.">
-
-<meta name="description" content="Download and install the RRM Chrome extensions.">
-<style>
-  :root {
-    --bg: #f6f7f9;
-    --card: #ffffff;
-    --text: #1d2330;
-    --muted: #5b6474;
-    --border: #e1e5eb;
-    --accent: #1f5fbf;
-    --accent-text: #ffffff;
-    --chip: #eef3fb;
-    --chip-text: #1f4f99;
-    --code: #f0f2f5;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --bg: #12151b;
-      --card: #1b2029;
-      --text: #e8ebf0;
-      --muted: #a2abb9;
-      --border: #2c3340;
-      --accent: #5b9bff;
-      --accent-text: #0d1422;
-      --chip: #233049;
-      --chip-text: #b9d1ff;
-      --code: #252b36;
-    }
-  }
-  * { box-sizing: border-box; }
-  body {
-    margin: 0;
-    background: var(--bg);
-    color: var(--text);
-    font: 16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  }
-  .wrap { max-width: 960px; margin: 0 auto; padding: 40px 16px 64px; }
-  header h1 { margin: 0 0 6px; font-size: 30px; line-height: 1.2; }
-  header p { margin: 0; color: var(--muted); }
-  header a { color: var(--accent); }
-  h2 { font-size: 20px; margin: 40px 0 14px; }
-
-  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 380px), 1fr)); gap: 16px; margin-top: 28px; }
-  .card {
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 20px;
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-  }
-  .card-head { display: flex; align-items: center; gap: 12px; }
-  .icon { width: 44px; height: 44px; border-radius: 10px; flex: 0 0 auto; object-fit: contain; }
-  .icon-letter {
-    display: grid; place-items: center;
-    background: var(--chip); color: var(--chip-text);
-    font-weight: 700; font-size: 18px;
-  }
-  .card h3 { margin: 0; font-size: 17px; line-height: 1.3; }
-  .version { font-size: 13px; color: var(--muted); }
-  .card p { margin: 0; color: var(--muted); font-size: 15px; }
-  .chips { display: flex; flex-wrap: wrap; gap: 6px; }
-  .chip { background: var(--chip); color: var(--chip-text); font-size: 12px; padding: 3px 8px; border-radius: 999px; }
-  .btn {
-    margin-top: auto;
-    display: inline-block;
-    text-align: center;
-    background: var(--accent);
-    color: var(--accent-text);
-    text-decoration: none;
-    font-weight: 600;
-    padding: 10px 14px;
-    border-radius: 8px;
-  }
-  .btn:hover, .btn:focus-visible { filter: brightness(1.08); }
-
-  .steps { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 20px 20px 20px 44px; margin: 0; }
-  .steps li { margin: 6px 0; }
-  code { background: var(--code); padding: 1px 6px; border-radius: 5px; font-size: 14px; }
-  .note { color: var(--muted); font-size: 14px; margin-top: 12px; }
-  footer { margin-top: 48px; color: var(--muted); font-size: 13px; }
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>RRM tools: Chrome extensions and Claude skills</title>
+<meta name="description" content="Download and install the RRM Chrome extensions and Claude skills.">
+<link rel="icon" href="icons/seo-inspector.png">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700;800&family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet"><style>
+*{box-sizing:border-box;min-width:0}body,h1,h2,h3,p,ul,ol{margin:0}ul,ol{padding-left:1.2em}svg{display:block;width:100%}a{color:inherit}code{overflow-wrap:anywhere}:focus-visible{outline:3px solid #ff9d2e;outline-offset:3px}
+body{background:#fff;color:#0c1c3d;font:16px/1.5 Onest,system-ui,sans-serif}h1,h2,h3,.pick{font-family:Rubik,system-ui,sans-serif}
+.hero{background:#1557e0;color:#fff;padding:40px 24px 0}.in{max-width:1180px;margin:auto}h1{font-size:clamp(36px,5.2vw,62px);line-height:1.02;letter-spacing:-.03em;font-weight:800}.sub{font-size:19px;margin:12px 0 24px}
+.picks{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}.pick{font-weight:500;font-size:16px;min-height:44px;padding:10px 18px;border-radius:99px;border:2px solid #fff;background:none;color:#fff;cursor:pointer}.pick:hover{background:#0f45b8}.pick[aria-pressed=true]{background:#fff;border-color:#fff;color:#0f45b8}
+.win{background:#fff;color:#1b1b1b;border-radius:16px 16px 0 0;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) 330px}.bar{grid-column:1/-1;background:#0c1c3d;color:#cfdcf5;font-size:14px;padding:11px 18px;display:flex;gap:8px;align-items:center}.bar i{width:11px;height:11px;border-radius:50%;background:#ff7f6b}.bar i+i{background:#ffe14a}.bar i+i+i{background:#58d39b;margin-right:12px}
+.site{position:relative;background:#fff6ea}.shead{display:flex;justify-content:space-between;align-items:center;padding:14px 22px;background:#33506b;color:#fff;font-weight:600;transition:opacity .3s}.site h2{font-size:clamp(24px,3vw,36px);line-height:1.1;letter-spacing:-.02em;padding:30px 22px 14px}.cta{display:inline-block;margin:0 22px 24px;background:#c2503f;color:#fff;font-weight:600;padding:10px 18px;border-radius:6px}.pw{position:relative}.house{height:360px}
+.tag{position:absolute;font:600 13px/1 Onest,sans-serif;padding:6px 9px;border-radius:5px;color:#fff;opacity:0;transform:translateY(8px);transition:.3s}.tag.l{background:#2456d6}.tag.a{background:#1a7d4e}.seo .tag{opacity:1;transform:none}.wrapc{position:relative;display:inline-block}.wrapc .tag{left:190px;top:7px;white-space:nowrap}.pw .t1{left:22px;top:12px}.pw .t2{left:22px;top:42px}
+.kit .shead,.kit .cta{outline:4px solid #ffe14a;outline-offset:-4px}.wpb .site h2,.wpb .cta,.wpb .pw{outline:3px dashed #0b7fab;outline-offset:-5px}.city .site h2,.city .cta{background-color:#fff2a8;color:#1b1b1b}.web .shead{opacity:.18;text-decoration:line-through}
+.panel{background:#edf3ff;padding:22px;border-left:1px solid #c3d5f8}.panel h3{font-size:20px;margin-bottom:12px}dl{margin:0}dt{font-size:14px;color:#4a5a7d}dd{margin:0 0 10px;font-weight:600}pre{margin:0;background:#0c1c3d;color:#e2ecff;padding:14px;border-radius:8px;font:14px/1.6 Consolas,monospace;overflow-x:auto}.ok{margin-top:14px;font-weight:600;color:#17653f}.sw{display:grid;grid-template-columns:1fr 1fr;gap:8px}.sw span{border-radius:8px;padding:28px 10px 9px;font-size:14px}.sw b{display:block}
+.tools{padding:64px 24px}.tools h2,.how h2{font-size:32px;letter-spacing:-.02em;margin-bottom:22px}.g{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:18px}.g article{grid-column:span 2;border-radius:16px;padding:24px;display:flex;flex-direction:column;background:#dfeaff}.g .k-ext{grid-column:span 3;background:#1557e0;color:#fff}.g h3{font-size:23px;line-height:1.15}.g .line{font-weight:500;margin:6px 0 10px}.g ul{margin-bottom:20px}.ft{margin-top:auto}.ft p{font-size:14px;margin-top:10px}.btn{display:inline-block;background:#0c1c3d;color:#fff;text-decoration:none;font-weight:600;padding:12px 22px;border-radius:99px}.btn:hover{background:#1557e0}.k-ext .btn{background:#fff;color:#0c1c3d}.k-ext .btn:hover{background:#dfeaff}
+.how{background:#0c1c3d;color:#fff;padding:56px 24px}.two{display:grid;grid-template-columns:1fr 1fr;gap:32px 64px}.how li{margin-bottom:10px}.how code{background:#26396a;padding:1px 6px;border-radius:4px}.note{margin-top:20px;color:#c2d1f0;max-width:75ch}
+@media(max-width:900px){.win,.two{grid-template-columns:minmax(0,1fr)}.panel{border:0;order:-1}.bar{order:-2}.g article,.g .k-ext{grid-column:1/-1}}@media(max-width:600px){.hero,.tools,.how{padding-left:16px;padding-right:16px}.house{height:190px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
-</head>
-<body>
-<div class="wrap">
-
-  <header>
-    <h1>RRM Chrome Extensions</h1>
-    <p>Download an extension, unzip it, and load it in Chrome or Edge. The install steps are below. <a href="#skills">Claude skills</a> are further down.</p>
-  </header>
-
-  <!--
-    TO ADD OR UPDATE AN EXTENSION:
-    1. Upload the new .zip into the "downloads" folder.
-    2. Copy one <article class="card"> block below, then change the name, version, text and zip link.
-  -->
-  <section class="grid" aria-label="Extensions">
-
-    <article class="card">
-      <div class="card-head">
-        <img class="icon" src="icons/seo-inspector.png" alt="" width="44" height="44">
-        <div>
-          <h3>SEO Inspector</h3>
-          <div class="version">Version 2.8.3</div>
-        </div>
-      </div>
-      <p>A side panel showing a page's meta tags, tracking pixels and schema (JSON-LD and Microdata), with schema validation. It can also label links and image alt text right on the page.</p>
-      <div class="chips"><span class="chip">Any website</span><span class="chip">Side panel</span></div>
-      <a class="btn" href="downloads/seo-inspector-v2.8.3.zip" download>Download v2.8.3</a>
-    </article>
-
-    <article class="card">
-      <div class="card-head">
-        <img class="icon" src="icons/rrm-brand-kit.png" alt="" width="44" height="44">
-        <div>
-          <h3>RRM Brand Kit</h3>
-          <div class="version">Version 2.1</div>
-        </div>
-      </div>
-      <p>A side panel that finds a site's header logo and brand colors. Download the logo file, click a hex code to copy it, or save the whole palette as a text file.</p>
-      <div class="chips"><span class="chip">Any website</span><span class="chip">Side panel</span></div>
-      <a class="btn" href="downloads/rrm-brand-kit-v2.1.zip" download>Download v2.1</a>
-    </article>
-
-  </section>
-
-  <h2>How to install</h2>
-  <ol class="steps">
-    <li>Download the extension's <code>.zip</code> above.</li>
-    <li>Right-click the zip and choose <strong>Extract All</strong>. Keep the folder somewhere it won't be deleted, because Chrome loads the extension from that folder.</li>
-    <li>In Chrome, go to <code>chrome://extensions</code> (in Edge, <code>edge://extensions</code>).</li>
-    <li>Turn on <strong>Developer mode</strong> (top-right).</li>
-    <li>Click <strong>Load unpacked</strong> and select the folder that contains <code>manifest.json</code>.</li>
-    <li>Optional: click the puzzle icon in the toolbar and pin the extension.</li>
-  </ol>
-
-  <h2>How to update</h2>
-  <ol class="steps">
-    <li>Download the new zip and extract it over the old folder, replacing the files.</li>
-    <li>On <code>chrome://extensions</code>, click the reload arrow on the extension's card.</li>
-  </ol>
-  <p class="note">The version number shows on each extension's card in <code>chrome://extensions</code>. Compare it with the version on this page.</p>
-
-  <h2 id="skills">Claude skills</h2>
-  <p class="note">Skills teach Claude a task the RRM way. Download a <code>.skill</code> file and add it to Claude. The install steps are below the cards.</p>
-  <!--
-    TO ADD OR UPDATE A SKILL:
-    1. Put the new .skill file into the "downloads" folder (a zip of the skill folder, without node_modules).
-    2. Copy one <article class="card"> block below, then change the name, date, text and file link.
-  -->
-  <section class="grid" aria-label="Claude skills">
-
-    <article class="card">
-      <div class="card-head">
-        <div class="icon icon-letter" aria-hidden="true">W</div>
-        <div>
-          <h3>wpbakery-convert</h3>
-          <div class="version">Updated 2026-12-16</div>
-        </div>
-      </div>
-      <p>Turns a Word doc or HTML mockup into WPBakery shortcode you paste in the Classic editor's Code tab. It checks the site's WPBakery version first, keeps the text word for word, uses the site's colors and fonts, and previews the result.</p>
-      <div class="chips"><span class="chip">WordPress</span><span class="chip">WPBakery</span><span class="chip">Node 22+ and Chrome</span></div>
-      <a class="btn" href="downloads/wpbakery-convert.skill" download>Download skill</a>
-    </article>
-
-    <article class="card">
-      <div class="card-head">
-        <div class="icon icon-letter" aria-hidden="true">D</div>
-        <div>
-          <h3>docx-to-citypage</h3>
-          <div class="version">Updated 2026-12-11</div>
-        </div>
-      </div>
-      <p>Turns a city or service page Word doc into a ready-to-paste City Page Builder HTML block, with sections, infographics, CTA buttons, FAQ accordions, images and every link kept.</p>
-      <div class="chips"><span class="chip">City Page Builder</span><span class="chip">Node 18+</span></div>
-      <a class="btn" href="downloads/docx-to-citypage.skill" download>Download skill</a>
-    </article>
-
-    <article class="card">
-      <div class="card-head">
-        <div class="icon icon-letter" aria-hidden="true">C</div>
-        <div>
-          <h3>web-conversion</h3>
-          <div class="version">Updated 2026-12-11</div>
-        </div>
-      </div>
-      <p>Turns HTML page mockups and their Word docs into ready-to-paste page code for Front Runner, Tukios, Tribute Tech, Frazer or WordPress, without the header or footer, and lists where the doc and mockup differ. Instructions only: its helper scripts are not included yet.</p>
-      <div class="chips"><span class="chip">Front Runner</span><span class="chip">Tukios</span><span class="chip">WordPress</span></div>
-      <a class="btn" href="downloads/web-conversion.skill" download>Download skill</a>
-    </article>
-
-  </section>
-
-  <h2>How to add a skill</h2>
-  <ol class="steps">
-    <li>Download the skill's <code>.skill</code> file above.</li>
-    <li><strong>Claude app:</strong> open the place where you manage skills and upload the <code>.skill</code> file.</li>
-    <li><strong>Claude Code:</strong> rename the file to <code>.zip</code>, extract it, and put the skill's folder in <code>%USERPROFILE%\.claude\skills\</code>.</li>
-    <li>If the skill has a <code>package.json</code>, open a terminal in its folder and run <code>npm install</code> once.</li>
-  </ol>
-  <p class="note">To update a skill, download the new file and add it the same way. It replaces the old version.</p>
-
-</div>
-</body>
-</html>
+</head><body>
+<header class="hero"><div class="in"><h1>RRM tools</h1><p class="sub">Pick a tool and watch what it does to this sample page.</p><div class="picks"><button class="pick" data-t="seo" aria-pressed="true">SEO Inspector</button><button class="pick" data-t="kit" aria-pressed="false">RRM Brand Kit</button><button class="pick" data-t="wpb" aria-pressed="false">wpbakery-convert</button><button class="pick" data-t="city" aria-pressed="false">docx-to-citypage</button><button class="pick" data-t="web" aria-pressed="false">web-conversion</button></div><div class="win seo" id="win"><div class="bar"><i></i><i></i><i></i>maple-windows.example</div><div class="site"><div class="shead"><span>Maple Windows</span><span>Sample site</span></div><h2>New windows, fitted right</h2><div class="wrapc"><span class="cta">Get a free quote</span><span class="tag l">/free-quote</span></div><div class="pw"><span class="tag l t1">/gallery</span><span class="tag a t2">House with new windows</span><svg class="house" viewBox="0 0 640 300" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Illustration of a house with four windows"><rect width="640" height="300" fill="#ffd9a0"/><circle cx="540" cy="66" r="34" fill="#fff3d6"/><path d="M0 210c90-60 170-40 260-10s240 20 380-40v140H0z" fill="#7fb58a"/><path d="M170 140 330 44l160 96z" fill="#8f3f34"/><rect x="194" y="138" width="272" height="142" fill="#fff6ea"/><rect x="306" y="190" width="48" height="90" fill="#c2503f"/><g fill="#8cc4e8" stroke="#33506b" stroke-width="5"><rect x="218" y="162" width="58" height="50"/><rect x="384" y="162" width="58" height="50"/><rect x="218" y="228" width="58" height="36"/><rect x="384" y="228" width="58" height="36"/></g><path d="M0 280h640v20H0z" fill="#5c946a"/></svg></div></div><div class="panel" id="panel" aria-live="polite"><h3>SEO Inspector</h3><dl><dt>Title</dt><dd>Maple Windows | New windows, fitted right</dd><dt>H1</dt><dd>New windows, fitted right</dd><dt>Schema</dt><dd>LocalBusiness, FAQPage</dd></dl><p class="ok">2 links and 1 image labeled</p></div></div></div></header><main>
+<!-- TO ADD OR UPDATE A TOOL: put the new .zip or .skill in "downloads", then edit or copy its 
+<article> below. k-ext = Chrome extension, k-skill = Claude skill. The demo text for each tool is in the script at the bottom. -->
+<section class="tools" id="download"><div class="in"><h2>Download a tool</h2><div class="g">
+<article class="k-ext"><h3>SEO Inspector</h3><p class="line">See the SEO of any page without opening the source.</p><ul><li>Shows meta tags, tracking pixels and schema</li><li>Validates JSON-LD and Microdata</li><li>Labels links and image alt text on the page</li></ul><div class="ft"><a class="btn" href="downloads/seo-inspector-v2.8.3.zip" download aria-label="Download SEO Inspector">Download</a><p>Version 2.8.3. Any website.</p></div></article>
+<article class="k-ext"><h3>RRM Brand Kit</h3><p class="line">Pull a site's logo and brand colors.</p><ul><li>Finds and downloads the header logo</li><li>Copies a hex code with one click</li><li>Saves the whole palette as a text file</li></ul><div class="ft"><a class="btn" href="downloads/rrm-brand-kit-v2.1.zip" download aria-label="Download RRM Brand Kit">Download</a><p>Version 2.1. Any website.</p></div></article>
+<article id="skills" class="k-skill"><h3>wpbakery-convert</h3><p class="line">Word doc or HTML mockup in, editable WPBakery rows out.</p><ul><li>Checks the site's WPBakery version first</li><li>Keeps the text word for word</li><li>Uses the site's own colors and fonts</li></ul><div class="ft"><a class="btn" href="downloads/wpbakery-convert.skill" download aria-label="Download wpbakery-convert">Download</a><p>Updated Dec 16, 2026. Needs Node 22+ and Chrome.</p></div></article>
+<article class="k-skill"><h3>docx-to-citypage</h3><p class="line">City page Word doc in, ready-to-paste HTML out.</p><ul><li>Builds sections, CTA buttons and FAQ accordions</li><li>Places the images and infographics</li><li>Keeps every link</li></ul><div class="ft"><a class="btn" href="downloads/docx-to-citypage.skill" download aria-label="Download docx-to-citypage">Download</a><p>Updated Dec 11, 2026. Needs Node 18+.</p></div></article>
+<article class="k-skill"><h3>web-conversion</h3><p class="line">HTML mockup in, CMS page code out.</p><ul><li>Front Runner, Tukios, Tribute Tech, Frazer, WordPress</li><li>Leaves out the header and footer</li><li>Lists where the doc and mockup differ</li></ul><div class="ft"><a class="btn" href="downloads/web-conversion.skill" download aria-label="Download web-conversion">Download</a><p>Updated Dec 11, 2026. Instructions only, scripts not included yet.</p></div></article></div></div></section>
+<section class="how" id="install"><div class="in"><div class="two"><div><h2>Install an extension</h2><ol><li>Download the zip, then right-click it and choose <b>Extract All</b>. Keep that folder: the extension runs from it.</li><li>Open <code>chrome://extensions</code> (in Edge, <code>edge://extensions</code>) and turn on <b>Developer mode</b>.</li><li>Click <b>Load unpacked</b> and pick the folder with <code>manifest.json</code>.</li></ol></div><div><h2>Install a skill</h2><ol><li>Download the <code>.skill</code> file.</li><li>In the Claude app, open your skills and upload it. For Claude Code, rename it to <code>.zip</code> and extract the skill folder into <code>%USERPROFILE%\.claude\skills\</code>.</li><li>If it has a <code>package.json</code>, run <code>npm install</code> in its folder once.</li></ol></div></div><p class="note">To update an extension, extract the new zip over the old folder, then click the reload arrow on its card in <code>chrome://extensions</code>.</p></div></section></main>
+<script>
+{const D={"seo":"\u003ch3>SEO Inspector\u003c/h3>\u003cdl>\u003cdt>Title\u003c/dt>\u003cdd>Maple Windows | New windows, fitted right\u003c/dd>\u003cdt>H1\u003c/dt>\u003cdd>New windows, fitted right\u003c/dd>\u003cdt>Schema\u003c/dt>\u003cdd>LocalBusiness, FAQPage\u003c/dd>\u003c/dl>\u003cp class=\"ok\">2 links and 1 image labeled\u003c/p>","kit":"\u003ch3>RRM Brand Kit\u003c/h3>\u003cdiv class=\"sw\">\u003cspan style=\"background:#C2503F;color:#fff\">\u003cb>Primary\u003c/b>#C2503F\u003c/span>\u003cspan style=\"background:#33506B;color:#fff\">\u003cb>Dark\u003c/b>#33506B\u003c/span>\u003cspan style=\"background:#FFD9A0;color:#1b1b1b\">\u003cb>Accent\u003c/b>#FFD9A0\u003c/span>\u003cspan style=\"background:#FFF6EA;color:#1b1b1b\">\u003cb>Light\u003c/b>#FFF6EA\u003c/span>\u003c/div>\u003cp class=\"ok\">Logo found in the header\u003c/p>","wpb":"\u003ch3>wpbakery-convert\u003c/h3>\u003cpre>[vc_row]\n [vc_column]\n  [vc_custom_heading]\n  [vc_btn]\n [/vc_column]\n[/vc_row]\u003c/pre>\u003cp class=\"ok\">Rows you can edit in the Backend Editor\u003c/p>","city":"\u003ch3>docx-to-citypage\u003c/h3>\u003cpre>&lt;section&gt;\n  &lt;h1&gt;New windows…\n  &lt;a class=\"cta-btn\"&gt;\n&lt;/section&gt;\u003c/pre>\u003cp class=\"ok\">One block to paste, every link kept\u003c/p>","web":"\u003ch3>web-conversion\u003c/h3>\u003cpre>#wc-homepage {\n  …scoped styles\n}\n&lt;div id=\"wc-homepage\"&gt;\u003c/pre>\u003cp class=\"ok\">Header and footer left out\u003c/p>"};const w=document.getElementById("win"),q=document.getElementById("panel"),b=[...document.querySelectorAll(".pick")];b.forEach(x=>x.onclick=()=>{b.forEach(y=>y.setAttribute("aria-pressed",y===x));w.className="win "+x.dataset.t;q.innerHTML=D[x.dataset.t]})}</script></body></html>
