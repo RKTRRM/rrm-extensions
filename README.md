@@ -7,6 +7,7 @@ Download page for the RRM Chrome extensions and Claude skills, hosted with GitHu
 | SEO Inspector | 2.8.3 | [seo-inspector-v2.8.3.zip](downloads/seo-inspector-v2.8.3.zip) |
 | RRM Brand Kit | 2.1 | [rrm-brand-kit-v2.1.zip](downloads/rrm-brand-kit-v2.1.zip) |
 | Page Capture | 1.0.2 | [page-capture-v1.0.2.zip](downloads/page-capture-v1.0.2.zip) |
+| Tap to Call | 1.0.0 | [tap-to-call-v1.0.0.zip](downloads/tap-to-call-v1.0.0.zip) |
 
 ## Install
 
@@ -26,6 +27,7 @@ These run on the page itself, in the visitor's browser. Nothing is uploaded.
 | Tool | Code | Library |
 |---|---|---|
 | PDF to Image | `tools/pdf-to-image.js` | pdf.js 6.5.438 in `vendor/pdfjs/` |
+| Image Converter | `tools/image-convert.js`, `tools/image-worker.js` | @jsquash/avif 2.1.1 in `vendor/avif/`, imagetracerjs 1.2.6 in `vendor/imagetracer/` |
 
 ## Claude skills
 

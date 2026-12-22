@@ -1,0 +1,2 @@
+imagetracerjs 1.2.6, Unlicense (public domain)
+https://github.com/jankovicsandras/imagetracerjs

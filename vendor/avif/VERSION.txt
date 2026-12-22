@@ -1,0 +1,2 @@
+@jsquash/avif 2.1.1 (libavif encoder, single thread), Apache-2.0
+https://github.com/jamsinclair/jSquash
