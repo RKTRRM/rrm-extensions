@@ -1,0 +1,4 @@
+# keep library files byte for byte
+vendor/** -text
+*.zip binary
+*.skill binary
