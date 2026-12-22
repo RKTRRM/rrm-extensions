@@ -6,6 +6,7 @@ Download page for the RRM Chrome extensions and Claude skills, hosted with GitHu
 |---|---|---|
 | SEO Inspector | 2.8.3 | [seo-inspector-v2.8.3.zip](downloads/seo-inspector-v2.8.3.zip) |
 | RRM Brand Kit | 2.1 | [rrm-brand-kit-v2.1.zip](downloads/rrm-brand-kit-v2.1.zip) |
+| PageStitch | 1.0.1 | [pagestitch-v1.0.1.zip](downloads/pagestitch-v1.0.1.zip) |
 
 ## Install
 
