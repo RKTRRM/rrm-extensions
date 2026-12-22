@@ -19,7 +19,7 @@ Download page for the RRM Chrome extensions and Claude skills, hosted with GitHu
 1. Upload the new zip to `downloads/`.
 2. In `index.html`, update the version number and the zip link in that tool's section.
 
-## Web tools
+## Tools
 
 These run on the page itself, in the visitor's browser. Nothing is uploaded.
 
