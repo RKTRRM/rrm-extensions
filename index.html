@@ -44,6 +44,7 @@
   .wrap { max-width: 960px; margin: 0 auto; padding: 40px 16px 64px; }
   header h1 { margin: 0 0 6px; font-size: 30px; line-height: 1.2; }
   header p { margin: 0; color: var(--muted); }
+  header a { color: var(--accent); }
   h2 { font-size: 20px; margin: 40px 0 14px; }
 
   .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 380px), 1fr)); gap: 16px; margin-top: 28px; }
@@ -93,7 +94,7 @@
 
   <header>
     <h1>RRM Chrome Extensions</h1>
-    <p>Download an extension, unzip it, and load it in Chrome or Edge. The install steps are below.</p>
+    <p>Download an extension, unzip it, and load it in Chrome or Edge. The install steps are below. <a href="#skills">Claude skills</a> are further down.</p>
   </header>
 
   <!--
@@ -147,6 +148,65 @@
     <li>On <code>chrome://extensions</code>, click the reload arrow on the extension's card.</li>
   </ol>
   <p class="note">The version number shows on each extension's card in <code>chrome://extensions</code>. Compare it with the version on this page.</p>
+
+  <h2 id="skills">Claude skills</h2>
+  <p class="note">Skills teach Claude a task the RRM way. Download a <code>.skill</code> file and add it to Claude. The install steps are below the cards.</p>
+  <!--
+    TO ADD OR UPDATE A SKILL:
+    1. Put the new .skill file into the "downloads" folder (a zip of the skill folder, without node_modules).
+    2. Copy one <article class="card"> block below, then change the name, date, text and file link.
+  -->
+  <section class="grid" aria-label="Claude skills">
+
+    <article class="card">
+      <div class="card-head">
+        <div class="icon icon-letter" aria-hidden="true">W</div>
+        <div>
+          <h3>wpbakery-convert</h3>
+          <div class="version">Updated 2026-12-16</div>
+        </div>
+      </div>
+      <p>Turns a Word doc or HTML mockup into WPBakery shortcode you paste in the Classic editor's Code tab. It checks the site's WPBakery version first, keeps the text word for word, uses the site's colors and fonts, and previews the result.</p>
+      <div class="chips"><span class="chip">WordPress</span><span class="chip">WPBakery</span><span class="chip">Node 22+ and Chrome</span></div>
+      <a class="btn" href="downloads/wpbakery-convert.skill" download>Download skill</a>
+    </article>
+
+    <article class="card">
+      <div class="card-head">
+        <div class="icon icon-letter" aria-hidden="true">D</div>
+        <div>
+          <h3>docx-to-citypage</h3>
+          <div class="version">Updated 2026-12-11</div>
+        </div>
+      </div>
+      <p>Turns a city or service page Word doc into a ready-to-paste City Page Builder HTML block, with sections, infographics, CTA buttons, FAQ accordions, images and every link kept.</p>
+      <div class="chips"><span class="chip">City Page Builder</span><span class="chip">Node 18+</span></div>
+      <a class="btn" href="downloads/docx-to-citypage.skill" download>Download skill</a>
+    </article>
+
+    <article class="card">
+      <div class="card-head">
+        <div class="icon icon-letter" aria-hidden="true">C</div>
+        <div>
+          <h3>web-conversion</h3>
+          <div class="version">Updated 2026-12-11</div>
+        </div>
+      </div>
+      <p>Turns HTML page mockups and their Word docs into ready-to-paste page code for Front Runner, Tukios, Tribute Tech, Frazer or WordPress, without the header or footer, and lists where the doc and mockup differ. Instructions only: its helper scripts are not included yet.</p>
+      <div class="chips"><span class="chip">Front Runner</span><span class="chip">Tukios</span><span class="chip">WordPress</span></div>
+      <a class="btn" href="downloads/web-conversion.skill" download>Download skill</a>
+    </article>
+
+  </section>
+
+  <h2>How to add a skill</h2>
+  <ol class="steps">
+    <li>Download the skill's <code>.skill</code> file above.</li>
+    <li><strong>Claude app:</strong> open the place where you manage skills and upload the <code>.skill</code> file.</li>
+    <li><strong>Claude Code:</strong> rename the file to <code>.zip</code>, extract it, and put the skill's folder in <code>%USERPROFILE%\.claude\skills\</code>.</li>
+    <li>If the skill has a <code>package.json</code>, open a terminal in its folder and run <code>npm install</code> once.</li>
+  </ol>
+  <p class="note">To update a skill, download the new file and add it the same way. It replaces the old version.</p>
 
 </div>
 </body>

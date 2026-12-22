@@ -17,3 +17,15 @@ Download page for the RRM Chrome extensions, hosted with GitHub Pages.
 
 1. Upload the new zip to `downloads/`.
 2. In `index.html`, update the version number and the zip link on that extension's card.
+
+## Claude skills
+
+| Skill | Updated | Download |
+|---|---|---|
+| wpbakery-convert | 2026-12-16 | [wpbakery-convert.skill](downloads/wpbakery-convert.skill) |
+| docx-to-citypage | 2026-12-11 | [docx-to-citypage.skill](downloads/docx-to-citypage.skill) |
+| web-conversion | 2026-12-11 | [web-conversion.skill](downloads/web-conversion.skill) |
+
+A `.skill` file is a zip of the skill folder, without `node_modules`. Add it in the Claude app where you manage skills,
+or extract it into `%USERPROFILE%\.claude\skills\` for Claude Code. If the skill has a `package.json`, run `npm install`
+in its folder once.
