@@ -1,6 +1,6 @@
-# RRM Chrome Extensions
+# RRM tools
 
-Download page for the RRM Chrome extensions, hosted with GitHub Pages.
+Download page for the RRM Chrome extensions and Claude skills, hosted with GitHub Pages.
 
 | Extension | Version | Download |
 |---|---|---|
@@ -16,7 +16,7 @@ Download page for the RRM Chrome extensions, hosted with GitHub Pages.
 ## Adding a new version
 
 1. Upload the new zip to `downloads/`.
-2. In `index.html`, update the version number and the zip link on that extension's card.
+2. In `index.html`, update the version number and the zip link in that tool's section.
 
 ## Claude skills
 
